@@ -6,8 +6,8 @@ io_lock = threading.Lock()
 
 def get_input():
     with io_lock:
-        option = input("Opção: ")
-        text = input("Texto: ")
+        option = input()
+        text = input()
     return option, text
 
 def send_request(option, text):

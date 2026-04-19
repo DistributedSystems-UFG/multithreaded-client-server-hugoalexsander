@@ -22,14 +22,20 @@ def handle_client(conn):
         print(option, text)
         response = process(option, text)
         conn.send(str.encode(response))
-        if option == "3": break
+        if option == "3":
+            conn.close()
+            return True
     conn.close()
+    return False
 
 def start_server():
     s = socket(AF_INET, SOCK_STREAM)
+    s.setsockopt(SOL_SOCKET, SO_REUSEADDR, 1)
     s.bind((HOST, PORT))
-    s.listen(1)
-    (conn, addr) = s.accept()
-    handle_client(conn)
+    s.listen(SOMAXCONN)
+    while True:
+        (conn, addr) = s.accept()
+        if handle_client(conn):
+            break
 
 start_server()
