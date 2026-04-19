@@ -22,6 +22,7 @@ def handle_client(conn):
         print(option, text)
         response = process(option, text)
         conn.send(str.encode(response))
+        if option == "3": break
     conn.close()
 
 def start_server():
