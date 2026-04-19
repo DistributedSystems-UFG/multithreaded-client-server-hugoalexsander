@@ -24,12 +24,13 @@ def start_client():
     threads = []
     while True:
         option, text = get_input()
+        if option == "3":
+            for t in threads:
+                t.join()
+            send_request(option, text)
+            break
         t = threading.Thread(target=send_request, args=(option, text))
         threads.append(t)
         t.start()
-        if option == "3":
-            break
-    for t in threads:
-        t.join()
 
 start_client()
